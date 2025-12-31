@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cancer Awareness & Support</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{scroll-behavior:smooth;background:#f0f2f5;color:#333;}
+
+/* Navbar */
+nav{
+  position:fixed;top:0;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;
+  background:rgba(0,0,0,0.7);padding:15px 30px;z-index:1000;backdrop-filter:blur(10px);
+}
+nav a{color:white;margin-left:20px;text-decoration:none;font-weight:700;font-size:1rem;transition:0.3s;}
+nav a:hover{color:#ff4081;}
+
+/* Header */
+header{background:url("./image/cancer.jpg") center/cover no-repeat;position:relative;color:white;display:flex;align-items:center;justify-content:center;padding:100px 20px;}
+header::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);}
+header .home-content{position:relative;z-index:1;max-width:900px;padding:50px 40px;background:rgba(255,255,255,0.05);border-radius:20px;backdrop-filter:blur(8px);}
+header h1{font-size:3rem;margin-bottom:15px;text-shadow:2px 2px 8px rgba(0,0,0,0.5);}
+header p{font-size:1.2rem;margin-bottom:10px;text-shadow:1px 1px 6px rgba(0,0,0,0.5);}
+
+/* Quotes */
+.quotes-wrapper{display:flex;gap:20px;margin-top:30px;flex-wrap:wrap;justify-content:center;}
+.quote-box{background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);padding:25px;border-radius:16px;min-width:250px;max-width:350px;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,0.25);transition:0.3s;}
+.quote-box:hover{transform:translateY(-3px);}
+.quote-box p{font-style:italic;margin-bottom:12px;font-size:1rem;color:#fff;text-align:center;}
+.quote-box button{padding:10px 18px;border:none;background:#ff4081;color:white;border-radius:25px;cursor:pointer;font-weight:700;transition:0.3s;}
+.quote-box button:hover{background:#e91e63;}
+
+/* Stats */
+.stats{display:flex;justify-content:center;gap:25px;margin-top:30px;flex-wrap:wrap;}
+.stat-box{background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);padding:20px 25px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,0.25);transition:0.3s;}
+.stat-box:hover{transform:translateY(-3px);}
+.stat-box h3{font-size:2rem;margin-bottom:6px;color:#fff;}
+
+/* Section layout with image left, content right */
+section{padding:80px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:30px;}
+.section-image{flex:1;display:flex;justify-content:center;}
+.section-image img{max-width:100%;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+.section-content{flex:1;max-width:500px;background:white;padding:30px 25px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.15);text-align:center;}
+
+/* Headings and text */
+h2{font-size:2.2rem;margin-bottom:20px;color:#222;}
+p{font-size:1.1rem;margin-bottom:20px;line-height:1.6;}
+
+/* Forms */
+form{display:flex;flex-direction:column;gap:15px;}
+input,textarea,button{padding:12px;font-size:1rem;border-radius:8px;border:1px solid #ccc;outline:none;}
+input:focus,textarea:focus{border-color:#ff4081;box-shadow:0 0 10px rgba(255,64,129,0.3);}
+textarea{resize:none;}
+button{background:#ff4081;color:white;border:none;font-weight:700;cursor:pointer;transition:0.3s;}
+button:hover{background:#e91e63;}
+
+/* Footer */
+footer{background:#333;color:white;text-align:center;padding:25px;font-size:1rem;letter-spacing:1px;}
+
+/* Responsive */
+@media(max-width:768px){section{flex-direction:column;}}
+@media(max-width:480px){header h1{font-size:2rem;} h2{font-size:1.8rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#donors">Donors</a>
+  <a href="#contact">Contact</a>
+  <a href="#about">About</a>
+</nav>
+
+<header id="home">
+  <div class="home-content">
+    <h1>Cancer Awareness</h1>
+    <p>Life becomes more purposeful when you’re doing something good</p>
+    <p>Together we fight and survive. Together we hope.</p>
+
+    <div class="quotes-wrapper">
+      <div class="quote-box">
+        <p id="quote">Loading live quote...</p>
+        <p style="font-size:0.85rem;color:#fff;" id="quoteStatus">Fetching quote...</p>
+      </div>
+      <div class="quote-box">
+        <p id="newQuote">Click below for inspiration</p>
+        <button onclick="getNewQuote()">New Quote</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3 id="donorsCount">0</h3>
+        <p>Total Donors</p>
+      </div>
+      <div class="stat-box">
+        <h3>₹<span id="donationAmount">0</span></h3>
+        <p>Total Donation</p>
+      </div>
+      <div class="stat-box">
+        <h3>100%</h3>
+        <p>Hope & Support</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Donors Section -->
+<section id="donors">
+  <div class="section-image">
+    <img src="image/donor.jpg" alt="Donors">
+  </div>
+  <div class="section-content">
+    <h2>Donate & Support</h2>
+    <p>Your small help can bring a big change.</p>
+    <form id="donationForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="number" placeholder="Donation Amount (₹)" required>
+      <button type="submit">Donate Now</button>
+    </form>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="section-image">
+    <img src="image/dcont.png" alt="Contact">
+  </div>
+  <div class="section-content">
+    <h2>Contact Us</h2>
+    <p>We are here to listen and support you.</p>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <div class="section-image">
+    <img src="image/dabout.jpg" alt="About">
+  </div>
+  <div class="section-content">
+    <h2>About</h2>
+    <p>
+      Cancer awareness saves lives. Early detection, emotional support,
+      and community care help patients and families stay strong.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>2025 Cancer Awareness</p>
+  <p>cancerawareness@gmail.com</p>
+  <P>CV nagar</P>
+</footer>
+
+<script>
+// Quotes
+const quoteEl = document.getElementById("quote");
+const quoteStatus = document.getElementById("quoteStatus");
+const newQuoteEl = document.getElementById("newQuote");
+const customQuotes = [
+  "Cancer is a word, not a sentence.",
+  "Hope is stronger than fear.",
+  "You are stronger than you think.",
+  "Together we fight, together we survive.",
+  "The pessimist sees difficulty in every opportunity.",
+  "Don't let yesterday take up too much of today."
+];
+async function loadQuote() {
+  try {
+    quoteStatus.innerText = "Updating quote...";
+    const res = await fetch("https://api.quotable.io/random");
+    const data = await res.json();
+    quoteEl.innerText = `"${data.content}" — ${data.author}`;
+    quoteStatus.innerText = "Live API quote";
+  } catch {
+    const fallback = customQuotes[Math.floor(Math.random() * customQuotes.length)];
+    quoteEl.innerText = `"${fallback}"`;
+    quoteStatus.innerText = "Offline quote";
+  }
+}
+function getNewQuote() {
+  const random = customQuotes[Math.floor(Math.random() * customQuotes.length)];
+  newQuoteEl.innerText = `"${random}"`;
+}
+loadQuote();
+setInterval(loadQuote,10000);
+
+// Donation
+let donors=0,totalDonation=0;
+document.getElementById("donationForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const amount=parseInt(this.querySelector("input[type='number']").value);
+  donors++; totalDonation+=amount;
+  document.getElementById("donorsCount").innerText=donors;
+  document.getElementById("donationAmount").innerText=totalDonation;
+  alert("Thank you for your support!");
+  this.reset();
+});
+
+// Contact
+document.getElementById("contactForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  alert("Thank you for contacting us");
+  this.reset();
+});
+</script>
+
+</body>
+</html>
